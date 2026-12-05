@@ -54,7 +54,7 @@
         "express": "^5.1.0",
         "express-rate-limit": "^8.1.0",
         "express-slow-down": "^3.0.0",
-        "fast-xml-parser": "5.12.0",
+        "fast-xml-parser": "5.12.1",
         "helmet": "^8.1.0",
         "ioredis": "^5.8.2",
         "ipaddr.js": "2.5.0",
@@ -113,8 +113,10 @@
     },
     "overrides": {
         "@prisma/config": {
-            "deepmerge-ts": "8.0.2"
+            "deepmerge-ts": "8.0.2",
+            "effect": "3.22.6"
         },
-        "proxy-addr": "2.0.8"
+        "proxy-addr": "2.0.8",
+        "ws": "^8.23.0"
     }
 }

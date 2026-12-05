@@ -118,6 +118,7 @@ jobs:
                   trap 'rm -rf "$ssh_directory"' EXIT
                   printf '%s\n' "$DEPLOY_KEY" > "$ssh_directory/key"
                   test -n "$DEPLOY_TARGET"
+                  echo "::add-mask::${DEPLOY_TARGET#*@}"
                   printf '%s\n' "$KNOWN_HOSTS" > "$ssh_directory/known_hosts"
                   options=(-i "$ssh_directory/key" -o BatchMode=yes -o IdentitiesOnly=yes \
                     -o StrictHostKeyChecking=yes -o "UserKnownHostsFile=$ssh_directory/known_hosts")
@@ -169,6 +170,7 @@ jobs:
                   trap 'rm -rf "$ssh_directory"' EXIT
                   printf '%s\n' "$DEPLOY_KEY" > "$ssh_directory/key"
                   test -n "$DEPLOY_TARGET"
+                  echo "::add-mask::${DEPLOY_TARGET#*@}"
                   printf '%s\n' "$KNOWN_HOSTS" > "$ssh_directory/known_hosts"
                   options=(-i "$ssh_directory/key" -o BatchMode=yes -o IdentitiesOnly=yes \
                     -o StrictHostKeyChecking=yes -o "UserKnownHostsFile=$ssh_directory/known_hosts")

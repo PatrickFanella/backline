@@ -32,8 +32,7 @@ def proxy_config(original):
 
 
 def main():
-    home = Path.home()
-    state = home / '.local/state/fleet-deploy/backline-web'
+    state = Path('/srv/apps/backline-web/deploy/state')
     reg = json.loads((state / 'registration.json').read_text())
     profile = json.loads(Path(reg['profile']).read_text())
     assert profile['name'] == 'backline-web' and profile['repository'] == 'subculture-collective/backline'
@@ -55,7 +54,7 @@ def main():
         assert actual == expected, 'Dashboard startup changed; review the host baseline'
     marker = json.loads(rx.image_check_body(rx.image_tag(profile, 'web', revision), {'image_path': '/usr/share/nginx/html/build-info.json'}))
     assert marker['source_commit'] == revision and marker['repository'] == profile['repository']
-    native_state = home / '.local/state/fleet-deploy/backline-native'
+    native_state = Path('/srv/apps/backline-native/deploy/state')
     native_reg = json.loads((native_state / 'registration.json').read_text())
     native_profile = json.loads(Path(native_reg['profile']).read_text())
     folder = Path(native_reg['code_folder'])
