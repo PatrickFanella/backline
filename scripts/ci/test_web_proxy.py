@@ -36,5 +36,31 @@ class ProxyConfigurationTests(unittest.TestCase):
                 proxy.proxy_config(text)
 
 
+class GateStateTests(unittest.TestCase):
+    def test_gate_reads_host_state_outside_the_home_directory(self):
+        # The 2026-11-28 move left home-directory links dangling; the gate must read /srv/apps.
+        read = []
+
+        class Stop(Exception):
+            pass
+
+        class RecordingPath(type(Path())):
+            def read_text(self, *args, **kwargs):
+                read.append(str(self))
+                raise Stop
+
+        original = proxy.Path
+        proxy.Path = RecordingPath
+        try:
+            with self.assertRaises(Stop):
+                proxy.main()
+        finally:
+            proxy.Path = original
+        self.assertEqual(read, ['/srv/apps/backline-web/deploy/state/registration.json'])
+        source = Path(__file__).with_name('predeploy-web-ci.py').read_text()
+        self.assertIn("Path('/srv/apps/backline-native/deploy/state')", source)
+        self.assertNotIn('Path.home()', source)
+
+
 if __name__ == '__main__':
     unittest.main()
