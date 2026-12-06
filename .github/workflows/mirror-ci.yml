@@ -193,6 +193,48 @@ jobs:
       - name: Build documentation
         run: npm run docs:build
 
+  sdk:
+    name: SDK lint, types, tests, build and audit
+    if: github.repository == 'subculture-collective/backline'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: sdk/package-lock.json
+
+      - name: Install dependencies
+        working-directory: sdk
+        run: npm ci
+
+      - name: Run ESLint
+        working-directory: sdk
+        run: npm run lint
+
+      - name: Run TypeScript check
+        working-directory: sdk
+        run: npm run type-check
+
+      - name: Run SDK tests
+        working-directory: sdk
+        run: npm test
+
+      - name: Build
+        working-directory: sdk
+        run: npm run build
+
+      - name: Fail on high or critical production dependency vulnerabilities
+        working-directory: sdk
+        run: npm audit --omit=dev --audit-level=high
+
   images:
     name: Images, native runtime, Compose and secrets scan
     if: github.repository == 'subculture-collective/backline'
@@ -359,6 +401,7 @@ jobs:
       - backend
       - frontend
       - images
+      - sdk
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -369,7 +412,7 @@ jobs:
           python3 - <<'PY'
           import json, os
           results = json.loads(os.environ["RESULTS"])
-          expected = {'backend', 'frontend', 'images'}
+          expected = {'backend', 'frontend', 'images', 'sdk'}
           assert set(results) == expected, results
           for name, result in results.items():
               assert result["result"] == "success", name + " did not pass"
