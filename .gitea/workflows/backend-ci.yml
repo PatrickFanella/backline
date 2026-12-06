@@ -1,15 +1,12 @@
 name: Backend CI
 
+# Every push to main runs this workflow, with no path filter. The Dozor
+# receivers accept only the current main revision and require all twelve
+# qualification statuses on it (DEPLOYMENT.md), so a filtered push that moved
+# main would leave the previous change undeployed until the next deployable push.
 on:
     push:
         branches: [main]
-        paths:
-            - 'backend/**'
-            - 'frontend/**'
-            - 'scripts/check-postgresql-baseline.mjs'
-            - 'scripts/adopt-postgresql-baseline.mjs'
-            - 'scripts/ci/**'
-            - '.gitea/workflows/**'
 
 permissions:
   contents: read
@@ -114,6 +111,12 @@ jobs:
               run: |
                   umask 077
                   [[ "$SOURCE_REVISION" =~ ^[0-9a-f]{40}$ ]]
+                  # The receivers refuse a revision that is no longer main. Every main
+                  # push runs this workflow, so the newer push's run deploys instead.
+                  if [ "$(git ls-remote origin refs/heads/main | cut -f1)" != "$SOURCE_REVISION" ]; then
+                    echo "::notice::main has moved past this revision; the newer main run deploys it."
+                    exit 0
+                  fi
                   ssh_directory="$(mktemp -d)"
                   trap 'rm -rf "$ssh_directory"' EXIT
                   printf '%s\n' "$DEPLOY_KEY" > "$ssh_directory/key"
@@ -166,6 +169,12 @@ jobs:
               run: |
                   umask 077
                   [[ "$SOURCE_REVISION" =~ ^[0-9a-f]{40}$ ]]
+                  # The receivers refuse a revision that is no longer main. Every main
+                  # push runs this workflow, so the newer push's run deploys instead.
+                  if [ "$(git ls-remote origin refs/heads/main | cut -f1)" != "$SOURCE_REVISION" ]; then
+                    echo "::notice::main has moved past this revision; the newer main run deploys it."
+                    exit 0
+                  fi
                   ssh_directory="$(mktemp -d)"
                   trap 'rm -rf "$ssh_directory"' EXIT
                   printf '%s\n' "$DEPLOY_KEY" > "$ssh_directory/key"

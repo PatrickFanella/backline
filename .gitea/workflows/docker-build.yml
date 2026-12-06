@@ -1,20 +1,12 @@
 name: Docker qualification
 
+# Every push to main runs this workflow, with no path filter. The Dozor
+# receivers accept only the current main revision and require all twelve
+# qualification statuses on it (DEPLOYMENT.md), so a filtered push that moved
+# main would leave the previous change undeployed until the next deployable push.
 on:
     push:
         branches: [main]
-        paths:
-            - 'backend/**'
-            - 'frontend/**'
-            - 'compose.release.yml'
-            - 'docker-compose*.yml'
-            - 'release-example.env'
-            - 'release-runtime-example.env'
-            - '**/Dockerfile*'
-            - 'scripts/ci/**'
-            - 'scripts/check-postgresql-baseline.mjs'
-            - 'scripts/adopt-postgresql-baseline.mjs'
-            - '.gitea/workflows/**'
 
 env:
     CI_DISCORD_CLIENT_ID: '1375864689577164911'

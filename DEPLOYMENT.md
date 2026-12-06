@@ -242,6 +242,21 @@ without another migration. CI uses `HOMELAB_WEB_DEPLOY_KEY` and
 image and its CI inputs. Independent public/source byte comparison and the
 native health/data-boundary checks complete the rollout.
 
+## Every main push deploys
+
+The receivers accept only the current main revision, and the native receiver
+waits for all twelve qualification statuses on that revision. Backend CI,
+Tests, Frontend CI, Security qualification and Docker qualification therefore
+run on every push to main, with no path filters. Before 2026-12-06 a push that
+touched only the root, `sdk/` or the documentation ran none of the deploy jobs.
+When such a push landed during a deploy run, the receivers refused that run's
+revision as no longer main, and nothing deployed the newer main.
+
+A run whose revision is no longer main skips both deploy steps with a notice,
+because the newer push has its own run. A push that leaves the backend lock
+unchanged reports `already-current` in the native lane, and the dashboard image
+it deploys differs from the previous one only in its recorded revision.
+
 ## Host files on Dozor
 
 Both lanes run as `patrick`. Their operator-owned files live under

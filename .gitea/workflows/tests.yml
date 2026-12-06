@@ -1,12 +1,13 @@
 name: Tests
 
 # Pull requests are verified by .github/workflows/mirror-ci.yml on the GitHub mirror.
+# Every push to main runs this workflow, with no path filter. The Dozor
+# receivers accept only the current main revision and require all twelve
+# qualification statuses on it (DEPLOYMENT.md), so a filtered push that moved
+# main would leave the previous change undeployed until the next deployable push.
 on:
     push:
         branches: [main]
-        paths-ignore:
-            - 'docs/**'
-            - '*.md'
 
 permissions:
   contents: read
