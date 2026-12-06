@@ -88,8 +88,8 @@
         "@types/supertest": "^6.0.3",
         "@types/swagger-jsdoc": "^6.0.4",
         "@types/swagger-ui-express": "^4.1.8",
-        "@typescript-eslint/eslint-plugin": "^8.46.1",
-        "@typescript-eslint/parser": "^8.46.1",
+        "@typescript-eslint/eslint-plugin": "^8.74.0",
+        "@typescript-eslint/parser": "^8.74.0",
         "eslint": "^9.38.0",
         "eslint-config-prettier": "^10.1.8",
         "eslint-plugin-import": "^2.32.0",
@@ -103,7 +103,7 @@
         "ts-jest": "^29.4.5",
         "ts-node": "^10.9.2",
         "typescript": "^5.8.3",
-        "typescript-eslint": "^8.46.1"
+        "typescript-eslint": "^8.74.0"
     },
     "prisma": {
         "seed": "ts-node prisma/seed.ts"
@@ -118,8 +118,12 @@
         },
         "proxy-addr": "2.0.8",
         "ws": "^8.23.0",
-        "swagger-jsdoc": {
-            "glob": "^14.0.7"
+        "glob": "^14.0.7",
+        "nodemon": {
+            "minimatch": "^11.0.10"
+        },
+        "test-exclude": {
+            "minimatch": "^11.0.10"
         }
     }
 }

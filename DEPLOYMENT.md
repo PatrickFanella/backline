@@ -270,7 +270,10 @@ Both lanes run as `patrick`. Their operator-owned files live under
 installed file name to its SHA-256. The deploy keys' forced commands, the web
 profile's `pre_deploy_command`, the native profile's `code_sha256` and the
 registrations' `code_folder` and `code_sha256` name or pin that folder. A change
-to any installed script needs a new folder and those updates.
+to any installed script needs a new folder and those updates. The native
+registration does not pin `profile.json` itself, because each dependency
+admission edits the profile (step 3 below). Its old `profile_sha256` field went
+stale on every admission and nothing read it, so it was removed on 2026-12-06.
 
 ## Admit a backend dependency change
 

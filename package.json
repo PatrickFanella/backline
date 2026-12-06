@@ -40,5 +40,8 @@
             "prettier --write"
         ]
     },
-    "license": "GPL-3.0-or-later"
+    "license": "GPL-3.0-or-later",
+    "overrides": {
+        "vite": "^6.4.6"
+    }
 }

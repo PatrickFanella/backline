@@ -62,12 +62,18 @@
   "devDependencies": {
     "@types/jest": "^30.0.0",
     "@types/node": "^24.9.0",
-    "@typescript-eslint/eslint-plugin": "^8.46.1",
-    "@typescript-eslint/parser": "^8.46.1",
+    "@typescript-eslint/eslint-plugin": "^8.74.0",
+    "@typescript-eslint/parser": "^8.74.0",
     "eslint": "^9.38.0",
     "jest": "^30.2.0",
     "ts-jest": "^29.4.5",
     "tsup": "^9.0.0",
     "typescript": "^5.8.3"
+  },
+  "overrides": {
+    "glob": "^14.0.7",
+    "test-exclude": {
+      "minimatch": "^11.0.10"
+    }
   }
 }
