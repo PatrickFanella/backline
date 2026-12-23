@@ -1,6 +1,6 @@
 name: Backend CI
 
-# Every push to main runs this workflow, with no path filter. The Dozor
+# Every push to main runs this workflow, with no path filter. The production server's
 # receivers accept only the current main revision and require all twelve
 # qualification statuses on it (DEPLOYMENT.md), so a filtered push that moved
 # main would leave the previous change undeployed until the next deployable push.
@@ -73,7 +73,7 @@ jobs:
         name: Qualify and deploy native dependencies
         needs: [native-runtime-candidate]
         timeout-minutes: 25
-        # Homelab deploy keys accept only Kvant's address (Kvant and its Kuznya VM); the kvant label keeps this job off Buran.
+        # The deploy keys accept only the deploy runners' address, so this job needs their label.
         runs-on: [ubuntu-latest, kvant]
         steps:
             - name: Checkout source
@@ -140,7 +140,7 @@ jobs:
         name: Dashboard image
         needs: [native-runtime]
         timeout-minutes: 20
-        # Homelab deploy keys accept only Kvant's address (Kvant and its Kuznya VM); the kvant label keeps this job off Buran.
+        # The deploy keys accept only the deploy runners' address, so this job needs their label.
         runs-on: [ubuntu-latest, kvant]
         steps:
             - name: Checkout source

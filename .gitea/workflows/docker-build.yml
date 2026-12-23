@@ -1,6 +1,6 @@
 name: Docker qualification
 
-# Every push to main runs this workflow, with no path filter. The Dozor
+# Every push to main runs this workflow, with no path filter. The production server's
 # receivers accept only the current main revision and require all twelve
 # qualification statuses on it (DEPLOYMENT.md), so a filtered push that moved
 # main would leave the previous change undeployed until the next deployable push.

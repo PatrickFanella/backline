@@ -134,11 +134,11 @@ deployment. Pull requests are verified on the GitHub mirror by
 back to Gitea as `GitHub CI / Mirror CI gate`. The full six-service
 Compose release still requires separate image selection, deployment admission
 and runtime verification. The native dependency workflow below updates the
-existing Dozor services within its narrower source and package contract.
+existing production-server services within its narrower source and package contract.
 
-## Native Dozor dependency candidate
+## Native production-server dependency candidate
 
-The existing Dozor API and Discord bot run from separate native release trees.
+The existing production-server API and Discord bot run from separate native release trees.
 `Backend CI` now builds a source-bound dependency candidate after backend quality
 and PostgreSQL integration checks pass. It packages the seven reviewed JavaScript
 dependency updates from `backend/package-lock.json`, verifies their npm integrity
@@ -159,7 +159,7 @@ Compose release over the existing native units.
 ## Automatic native dependency updates
 
 `Qualify and deploy native dependencies` builds and compares the transport
-payload on pull requests. On Gitea pushes to `main`, it sends that image to Dozor
+payload on pull requests. On Gitea pushes to `main`, it sends that image to the production server
 through a restricted SSH key. The host accepts only the current main revision
 and the fixed `runtime` artifact. Before activation it requires all twelve main
 quality, test, audit, image and candidate checks to pass. It fetches main into its
@@ -210,12 +210,12 @@ package lock, Prisma schema, or migrations. From a clean checkout whose backend
 files match the selected current `main` revision, run:
 
 ```bash
-scripts/ci/deploy-native-source.sh <full-main-sha> dozor
+scripts/ci/deploy-native-source.sh <full-main-sha> <operator-ssh-target>
 ```
 
 The command installs dependencies from the lockfile, generates Prisma Client,
 builds TypeScript, and packages only `backend/src` and the compiled
-`backend/dist/src`. Dozor checks that the revision is still `main`, all twelve
+`backend/dist/src`. The production server checks that the revision is still `main`, all twelve
 native qualification statuses passed, every transferred source file matches
 the private Git source cache, and the package/schema/migration contract is
 unchanged. The host also requires both native units to be active, API readiness,
@@ -289,7 +289,7 @@ because the newer push has its own run. A push that leaves the backend lock
 unchanged reports `already-current` in the native lane, and the dashboard image
 it deploys differs from the previous one only in its recorded revision.
 
-## Host files on Dozor
+## Host files on the production server
 
 Both lanes run as `patrick`. Their operator-owned files live under
 `/srv/apps/backline-native/deploy/` and `/srv/apps/backline-web/deploy/`:
@@ -311,7 +311,7 @@ stale on every admission and nothing read it, so it was removed on 2026-12-06.
 
 The native lane refuses a revision whose `backend/package.json` differs from
 the pinned release trees, or whose lock changes packages outside the seven
-reviewed modules. Admit such a change on Dozor before it reaches main:
+reviewed modules. Admit such a change on the production server before it reaches main:
 
 1. Stage a copy of each role's live dependency graph beside it, as
    `backend/.ci-node-modules-<tag>`. In the copy, replace only the packages
