@@ -46,7 +46,7 @@
         "@sentry/tracing": "^7.120.4",
         "@socket.io/redis-adapter": "^8.3.0",
         "@types/lodash": "^4.17.20",
-        "axios": "^1.9.0",
+        "axios": "^1.22.0",
         "cookie-parser": "^1.4.7",
         "cors": "^2.8.5",
         "discord.js": "^14.19.3",
